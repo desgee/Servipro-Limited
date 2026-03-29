@@ -1,0 +1,28 @@
+# Servipro Ltd. — Git Ignore
+
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.production
+
+# Dependencies — each service has its own node_modules
+**/node_modules/
+
+# Test coverage reports
+**/coverage/
+
+# Build artefacts
+**/dist/
+**/.nyc_output/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/

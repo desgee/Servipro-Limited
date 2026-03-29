@@ -1,0 +1,48 @@
+# Servipro Ltd. — Local Development Overrides
+# This file is automatically merged with docker-compose.yml
+# when you run docker-compose up locally.
+# It adds hot-reloading and development conveniences.
+# It is NOT used in CI/CD — only locally.
+
+name: servipro
+
+services:
+
+  user-service:
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./user-service/src:/app/src         # hot reload source changes
+      - ./user-service/migrations:/app/migrations
+
+  product-service:
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./product-service/src:/app/src
+      - ./product-service/migrations:/app/migrations
+
+  order-service:
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./order-service/src:/app/src
+      - ./order-service/migrations:/app/migrations
+
+  notification-service:
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./notification-service/src:/app/src
+      - ./notification-service/migrations:/app/migrations
+
+  api-gateway:
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./api-gateway/src:/app/src

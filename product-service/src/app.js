@@ -1,0 +1,27 @@
+// Servipro Ltd. — Product Service Express App
+
+const express = require("express");
+const app     = express();
+
+app.use(express.json());
+
+const productRoutes = require("./routes/products");
+
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status:      "ok",
+    service:     "product-service",
+    company:     "Servipro Ltd.",
+    version:     process.env.APP_VERSION || "local",
+    environment: process.env.NODE_ENV    || "development",
+    timestamp:   new Date().toISOString(),
+  });
+});
+
+app.use("/products", productRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
+module.exports = app;
